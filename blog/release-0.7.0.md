@@ -30,6 +30,8 @@ Lilaq 0.7.0 upgrades contour plots and adds  presentation-friendly plot reveals 
 
 - The default `grid.inset` used in the <Crossref target="legend" /> changed from a fixed `2pt` to `2em / 11`, so the legend grid spacing scales with the text size. For a font size of 11pt, this change has no effect.
 
+- The default for  <Crossref target="ellipse#align" /> is now `center + horizon` instead of `top + left`. Width and height arguments for an ellipse must now be in the same category, i.e. both screen coordinates or both data coordinates − and the same holds for origin coordinates. When the dimensions are given in data coordinates, an ellipse body is no longer allowed and the fill is now insensitive to the sign of the dimensions (if the dimensions are given in screen coordinates, a gradient is still flipped when the width or height is negative).
+
 
 ### Diagram
 - Added <Crossref target="diagram#reveal" /> for presentation tools: reveal a fixed number of plots or reveal plots conditionally with a function.
@@ -57,6 +59,9 @@ Lilaq 0.7.0 upgrades contour plots and adds  presentation-friendly plot reveals 
   - Tiling support for filled contours.
   - Improved colorbars which are now discrete for filled and stroked contour plots.
   - Improved automatic contour level generation by respecting explicit `min` and `max` values.
+- Improvements to <Crossref target="ellipse" />
+  - Added <Crossref target="ellipse#angle" /> to allow rotated ellipses.
+  - Changed the implementation from using `std.ellipse` to approximating the ellipse with Bezier curves. The built-in ellipse function uses a similar approximation but by doing this in Lilaq and before the transformation to screen coordinates, ellipses are now correctly transformed with non-linear axes. 
 - Improved mark rendering when fill and stroke colors coincide, avoiding redundant outline strokes while preserving visual size.
 - Improved performance for plots with `mark: none` by skipping mark placement entirely.
 
